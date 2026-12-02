@@ -1,0 +1,242 @@
+/* Full-screen centered background with soft gradient */
+.verify-page {
+    width: 100vw;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #FFF1F2 0%, #FDF2F8 50%, #FFF7ED 100%);
+    padding: 20px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Single centered card — no left/right split */
+.verify-card {
+    width: 560px;
+    max-width: 100%;
+    background: white;
+    border-radius: 24px;
+    height: auto;
+    min-height: 520px;
+    padding: 40px;
+    box-shadow: 0px 25px 50px -12px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* Pink gradient square with mail icon inside */
+.verify-icon-box {
+    width: 54px;
+    height: 84px;
+    background: linear-gradient(135deg, #FCE7F3 0%, #FFE4E6 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+/* "Verify Your Email" heading */
+.verify-title {
+    font-size: 30px;
+    font-weight: 700;
+    color: #101828;
+    line-height: 36px;
+    margin: 0 0 12px 0;
+    text-align: center;
+}
+
+/* Subtitle with email in bold */
+.verify-subtitle {
+    font-size: 16px;
+    color: #4A5565;
+    line-height: 24px;
+    text-align: center;
+    margin: 0 0 32px 0;
+}
+
+/* OTP section wrapper */
+.verify-otp-section {
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+/* "Enter Verification Code" label above the boxes */
+.verify-otp-label {
+    text-align: center;
+    font-size: 14px;
+    color: #364153;
+    margin: 0 0 16px 0;
+}
+
+/* Row of 6 OTP boxes */
+.verify-otp-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* Individual OTP input box */
+.verify-otp-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    border: 1.26px solid #E5E7EB;
+    background: #F9FAFB;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: #101828;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+/* Red border when a box is focused */
+.verify-otp-box:focus {
+    border-color: #FB2C36;
+}
+
+/* Row containing expiry countdown on left and resend on right */
+.verify-timer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin: 0 0 24px 0;
+    gap: 8px;
+}
+
+/* OTP expiry countdown */
+.verify-expiry {
+    font-size: 13px;
+    color: #4A5565;
+    margin: 0;
+}
+
+/* Turns orange when under 60s */
+.verify-expiry--urgent {
+    color: #D97706;
+    font-weight: 600;
+}
+
+/* Red when expired */
+.verify-expiry--expired {
+    color: #FB2C36;
+    font-weight: 600;
+}
+
+/* "Resend in Xs" grey text */
+.verify-resend {
+    font-size: 13px;
+    color: #9CA3AF;
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* Active "Resend Code" button — looks like a link */
+.verify-resend-btn {
+    background: none;
+    border: none;
+    color: #FB2C36;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    white-space: nowrap;
+    text-decoration: underline;
+}
+
+.verify-resend-btn:disabled {
+    color: #9CA3AF;
+    cursor: not-allowed;
+    text-decoration: none;
+}
+
+/* Button column */
+.verify-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+/* Primary button — pink-to-red gradient */
+.verify-btn-primary {
+    height: 48px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(90deg, #F6339A 0%, #FF2056 100%);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: opacity 0.2s;
+}
+
+.verify-btn-primary:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.verify-btn-primary:disabled {
+    background: #E5E7EB;
+    color: #9CA3AF;
+    cursor: not-allowed;
+}
+
+/* Secondary button — white with border */
+.verify-btn-secondary {
+    height: 48px;
+    border-radius: 14px;
+    border: 1.26px solid #E5E7EB;
+    background: white;
+    color: #364153;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+}
+
+.verify-btn-secondary:hover {
+    background: #F9FAFB;
+}
+
+/* Footer info box at the bottom */
+.verify-footer-note {
+    width: 100%;
+    padding: 14px;
+    background: #F9FAFB;
+    border-radius: 14px;
+    border: 1.26px solid #E5E7EB;
+    text-align: center;
+    color: #4A5565;
+    font-size: 12px;
+    line-height: 18px;
+    box-sizing: border-box;
+}
+
+/* ── RESPONSIVE ── */
+
+/* Small phones: ≤480px */
+@media (max-width: 480px) {
+    .verify-page { padding: 16px 12px; }
+    .verify-card { padding: 28px 20px; min-height: unset; }
+    .verify-title { font-size: 24px; line-height: 30px; }
+    .verify-subtitle { font-size: 14px; margin-bottom: 24px; }
+    .verify-otp-inputs { gap: 8px; }
+    .verify-otp-box { width: 42px; height: 44px; font-size: 18px; }
+}
+
+/* Very small: ≤360px  (Galaxy Z Fold 5 344px, S8+ 360px) */
+@media (max-width: 360px) {
+    .verify-page { padding: 12px 8px; }
+    .verify-card { padding: 24px 14px; }
+    .verify-title { font-size: 22px; }
+    .verify-otp-inputs { gap: 6px; }
+    .verify-otp-box { width: 36px; height: 40px; font-size: 16px; border-radius: 8px; }
+}

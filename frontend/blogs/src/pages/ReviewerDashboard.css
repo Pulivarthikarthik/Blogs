@@ -1,0 +1,109 @@
+/* ── NAVBAR RIGHT ── */
+.rev-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* ── DOWNLOAD CTA BUTTON ── */
+.rev-download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: #E31F25;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(227, 31, 37, 0.35);
+    white-space: nowrap;
+}
+
+.rev-download-btn:hover:not(:disabled) {
+    background: #c01a1f;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(227, 31, 37, 0.45);
+}
+
+.rev-download-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.rev-download-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* ── SPINNER ANIMATION ── */
+@keyframes rev-spin {
+    to { transform: rotate(360deg); }
+}
+
+.rev-spin {
+    animation: rev-spin 0.8s linear infinite;
+}
+
+/* ── TOGGLE TABS ── */
+.rev-tabs {
+    display: inline-flex;
+    background: #F3F4F6;
+    border-radius: 999px;
+    padding: 5px;
+    margin-bottom: 36px;
+}
+
+.rev-tab {
+    padding: 10px 44px;
+    border: none;
+    border-radius: 999px;
+    font-size: 17px;
+    font-family: Arial, sans-serif;
+    font-weight: 400;
+    cursor: pointer;
+    background: transparent;
+    color: #4A5565;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    white-space: nowrap;
+}
+
+.rev-tab--active {
+    background: #E31F25;
+    color: white;
+    box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.10), 0px 1px 4px rgba(0, 0, 0, 0.10);
+}
+
+/* ── REVIEWER CARD ── */
+.rev-card {
+    height: 460px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 767px) {
+    .rev-card {
+        height: auto;
+    }
+
+    .rev-tabs {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .rev-tab {
+        flex: 1;
+        text-align: center;
+        padding: 10px 16px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .rev-tab {
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+}

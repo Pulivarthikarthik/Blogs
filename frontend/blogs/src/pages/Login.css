@@ -1,0 +1,346 @@
+/* Reset defaults for full-screen layout */
+html, body, #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+/* Full-screen centered container with neutral background */
+.login-page {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f4f6;
+}
+
+/* The main card — two-column layout (left panel + right form) */
+.login-card {
+    display: flex;
+    width: 1024px;
+    max-width: 95vw;  /* Responsive on smaller screens */
+    height: 560px;
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;  /* Clips blur circles that go outside bounds */
+    box-shadow: 0px 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* ── LEFT PANE ── */
+.login-left {
+    flex: 0 0 461px;  /* Fixed width, doesn't grow or shrink */
+    background: rgba(226, 135, 139, 0.85);  /* Salmon/dusty rose */
+    position: relative;  /* Needed for absolute-positioned blur circles */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Top-right decorative blur circle */
+.login-blur-top {
+    width: 256px;
+    height: 256px;
+    position: absolute;
+    top: -128px;   /* Half outside the top edge */
+    right: -64px;  /* Half outside the right edge */
+    background: rgba(253, 165, 213, 0.3);
+    border-radius: 50%;
+    filter: blur(64px);  /* Creates the soft glow effect */
+}
+
+/* Bottom-left decorative blur circle */
+.login-blur-bottom {
+    width: 192px;
+    height: 192px;
+    position: absolute;
+    bottom: -96px;
+    left: -48px;
+    background: rgba(255, 161, 173, 0.3);
+    border-radius: 50%;
+    filter: blur(64px);
+}
+
+/* Logo sits above the blur circles using z-index */
+.login-logo-center {
+    position: relative;
+    z-index: 1;
+}
+
+.brand-logo {
+    height: 40px;
+    width: auto;
+}
+
+/* ── RIGHT PANE ── */
+.login-right {
+    flex: 1;  /* Takes up remaining width */
+    padding: 32px 30px;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    overflow: hidden;
+}
+
+/* ── TABS ── */
+/* Container with bottom border — the active tab overrides this with its own red border */
+.login-tabs {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 16px;
+    border-bottom: 1.26px solid #E5E7EB;
+}
+
+.login-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 12px;
+    color: #99A1AF;  /* Gray for inactive */
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: color 0.2s;
+    border-bottom: 1.26px solid transparent;  /* Placeholder — active state fills this */
+    margin-bottom: -1.26px;  /* Overlaps the container border so active tab looks connected */
+}
+
+/* Active tab gets red text and red bottom border */
+.login-tab.active {
+    color: #FB2C36;
+    border-bottom-color: #FB2C36;
+}
+
+/* ── HEADER ── */
+.login-header h2 {
+    font-size: 30px;
+    color: #101828;
+    margin: 0 0 4px 0;
+    font-weight: 700;
+    line-height: 36px;
+}
+
+.login-header p {
+    color: #4A5565;
+    font-size: 16px;
+    margin: 0 0 16px 0;
+}
+
+/* ── FORM ── */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;  /* Space between each field group */
+}
+
+.login-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;  /* Space between label and input */
+}
+
+.login-group label {
+    font-size: 14px;
+    font-weight: 400;
+    color: #364153;
+    line-height: 14px;
+}
+
+.login-group input {
+    height: 48px;
+    background: #F9FAFB;
+    border: 1.26px solid #E5E7EB;
+    border-radius: 14px;
+    padding: 0 16px;
+    font-size: 14px;
+    color: #101828;
+    outline: none;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.login-group input::placeholder {
+    color: #717182;
+}
+
+/* Red border on focus */
+.login-group input:focus {
+    border-color: #FB2C36;
+}
+
+/* Email wrapper — prefix input with fixed @collabridge.com suffix */
+.email-wrapper {
+    position: relative;
+}
+
+.email-wrapper input {
+    padding-right: 148px;  /* room for the @collabridge.com suffix */
+}
+
+.email-suffix {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #717182;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+}
+
+/* Password wrapper needed to position the eye icon inside the input */
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 48px;  /* Makes room for the eye icon */
+}
+
+/* Eye icon absolutely positioned inside the password input */
+.eye-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 40px;
+    border-radius: 8px;
+}
+
+/* ── OPTIONS ROW (Remember me + Forgot password) ── */
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #364153;
+    cursor: pointer;
+}
+
+.remember-me input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #FB2C36;  /* Colors the checkbox tick red */
+}
+
+.forgot-password {
+    color: #FB2C36;
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+/* ── SIGN IN BUTTON ── */
+.signin-btn {
+    height: 48px;
+    background: #FB2C36;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    box-shadow: 0px 4px 6px -4px rgba(0,0,0,0.10), 0px 10px 15px -3px rgba(0,0,0,0.10);
+    transition: background 0.2s;
+    width: 100%;
+}
+
+.signin-btn:hover {
+    background: #e0191f;
+}
+
+/* ── SIGN UP REDIRECT ── */
+.login-redirect {
+    text-align: center;
+    font-size: 14px;
+    color: #4A5565;
+}
+
+.signup-link {
+    color: #FB2C36;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.signup-link:hover {
+    text-decoration: underline;
+}
+
+/* ── RESPONSIVE ── */
+
+/* Tablet: 768px–1023px — keep both columns, shrink left pane */
+@media (max-width: 1023px) {
+    .login-page {
+        height: auto;
+        min-height: 100vh;
+        padding: 24px 16px;
+    }
+    .login-card {
+        width: 95vw;
+        height: auto;
+        min-height: 520px;
+    }
+    .login-left { flex: 0 0 280px; }
+    .login-left .brand-logo { max-width: 200px; height: auto; }
+    .login-right { padding: 28px 24px; }
+}
+
+/* All phones: ≤767px — hide left pane, single-column card */
+@media (max-width: 767px) {
+    .login-page {
+        align-items: center;
+        height: auto;
+        min-height: 100vh;
+        padding: 24px 16px;
+    }
+    .login-card {
+        width: 100%;
+        max-width: 420px;
+        height: auto;
+        border-radius: 20px;
+        flex-direction: column;
+        overflow: visible;
+    }
+    .login-left { display: none; }
+    .login-right {
+        padding: 32px 24px 28px;
+        overflow: visible;
+    }
+    .login-header h2 { font-size: 24px; }
+    .login-header p  { font-size: 14px; }
+}
+
+/* Small phones: ≤480px */
+@media (max-width: 480px) {
+    .login-page { padding: 16px 12px; }
+    .login-right { padding: 28px 20px 24px; }
+    .login-header h2 { font-size: 22px; }
+}
+
+/* Very small: ≤360px */
+@media (max-width: 360px) {
+    .login-page { padding: 12px 10px; }
+    .login-right { padding: 24px 16px 20px; }
+}
